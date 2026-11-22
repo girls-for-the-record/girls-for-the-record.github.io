@@ -1,0 +1,16 @@
+{
+  "name": "girls, for the record",
+  "shortName": "gftr",
+  "tagline": "fieldnotes from the girls.",
+  "established": "2026",
+  "agenda": [
+    "girls, for the record is a girl-led, independent research magazine.",
+    "four founders. four research sectors. one issue at a time."
+  ],
+  "hotline": {
+    "locked": false,
+    "lockedMessage": "the line is busy. the girl hotline opens soon.",
+    "email": "",
+    "socials": []
+  }
+}

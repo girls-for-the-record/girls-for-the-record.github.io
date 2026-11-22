@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "dheepthi",
+    "name": "Dheepthi",
+    "sector": "",
+    "bio": "",
+    "avatar": "/founders/dheepthi.png",
+    "avatarAlt": "Cartoon illustration of Dheepthi with voluminous brown curls and bangs, wearing a sheer lilac caped top over a ruched purple mini dress with a gold chain belt, holding a lollipop.",
+    "accent": "pink",
+    "socials": [],
+    "publications": []
+  },
+  {
+    "slug": "sanjana",
+    "name": "Sanjana",
+    "sector": "",
+    "bio": "",
+    "avatar": "/founders/sanjana.png",
+    "avatarAlt": "Cartoon illustration of Sanjana with long wavy brown hair, wearing an olive draped halter top, brown shorts, a belt, knee-high brown boots and a small butterfly crossbody bag.",
+    "accent": "mint",
+    "socials": [],
+    "publications": []
+  },
+  {
+    "slug": "iniya",
+    "name": "Iniya",
+    "sector": "",
+    "bio": "",
+    "avatar": "/founders/iniya.png",
+    "avatarAlt": "Cartoon illustration of Iniya with long voluminous brown waves and sunglasses on her head, wearing a pink sequinned cami, a denim mini skirt and a brown shoulder bag.",
+    "accent": "sky",
+    "socials": [],
+    "publications": []
+  },
+  {
+    "slug": "vidhula",
+    "name": "Vidhula",
+    "sector": "",
+    "bio": "",
+    "avatar": "/founders/vidhula.png",
+    "avatarAlt": "Cartoon illustration of Vidhula with long straight brown hair, wearing a navy mini dress embroidered with a gold sun, moon and butterflies, layered bangles and embroidered knee-high boots.",
+    "accent": "apple",
+    "socials": [],
+    "publications": []
+  }
+]

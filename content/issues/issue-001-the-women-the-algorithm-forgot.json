@@ -1,0 +1,39 @@
+{
+  "number": "001",
+  "title": "the women the algorithm forgot",
+  "status": "coming-soon",
+  "date": "",
+  "cover": "",
+  "coverAlt": "",
+  "description": "",
+  "papers": [
+    {
+      "slug": "paper-01",
+      "title": "",
+      "founder": "dheepthi",
+      "status": "coming-soon",
+      "abstract": ""
+    },
+    {
+      "slug": "paper-02",
+      "title": "",
+      "founder": "sanjana",
+      "status": "coming-soon",
+      "abstract": ""
+    },
+    {
+      "slug": "paper-03",
+      "title": "",
+      "founder": "iniya",
+      "status": "coming-soon",
+      "abstract": ""
+    },
+    {
+      "slug": "paper-04",
+      "title": "",
+      "founder": "vidhula",
+      "status": "coming-soon",
+      "abstract": ""
+    }
+  ]
+}
