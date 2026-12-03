@@ -1,3 +1,4 @@
+
 import 'server-only'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -39,6 +40,8 @@ export interface Paper {
   issueNumber: string
   articlePath: string | null
   pdfUrl: string | null
+  cover: string | null
+  coverAlt: string
 }
 
 export interface Issue {
@@ -77,17 +80,28 @@ const PUBLIC_DIR = path.join(ROOT, 'public')
 const STATUSES: PublicationStatus[] = ['coming-soon', 'published', 'unavailable']
 const ARTICLE_EXTENSIONS = ['.md', '.mdx']
 
+const ISSUE_001_COVERS: Record<string, string> = {
+  vidhula: 'covers/001-artificial-intelligence.png',
+  iniya: 'covers/002-human-computer-interaction.png',
+  dheepthi: 'covers/003-data-science.png',
+  sanjana: 'covers/004-cybersecurity.png',
+}
+
 function readJson<T>(file: string): T {
   return JSON.parse(fs.readFileSync(file, 'utf8')) as T
 }
 
 function normaliseStatus(value: unknown): PublicationStatus {
-  return STATUSES.includes(value as PublicationStatus) ? (value as PublicationStatus) : 'coming-soon'
+  return STATUSES.includes(value as PublicationStatus)
+    ? (value as PublicationStatus)
+    : 'coming-soon'
 }
 
 function publicFileUrl(relativeUrl: string): string | null {
   const clean = relativeUrl.replace(/^\/+/, '')
-  return fs.existsSync(path.join(PUBLIC_DIR, clean)) ? `/${clean}` : null
+  return fs.existsSync(path.join(PUBLIC_DIR, clean))
+    ? `/${clean}`
+    : null
 }
 
 function findArticle(...segments: string[]): string | null {
@@ -127,6 +141,8 @@ interface RawPaper {
   founder: string
   status?: string
   abstract?: string
+  cover?: string
+  coverAlt?: string
 }
 
 interface RawIssue {
@@ -149,6 +165,13 @@ function loadIssue(file: string): Issue {
   const papers: Paper[] = (raw.papers ?? []).map((p) => {
     const paperStatus = normaliseStatus(p.status)
     const paperPublished = paperStatus === 'published'
+
+    const coverPath =
+      p.cover ||
+      (raw.number === '001'
+        ? ISSUE_001_COVERS[p.founder]
+        : undefined)
+
     return {
       slug: p.slug,
       title: p.title ?? '',
@@ -157,8 +180,16 @@ function loadIssue(file: string): Issue {
       abstract: p.abstract ?? '',
       issueSlug: slug,
       issueNumber: raw.number,
-      articlePath: paperPublished ? findArticle(slug, p.slug) : null,
-      pdfUrl: paperPublished ? publicFileUrl(`pdfs/${slug}/${p.slug}.pdf`) : null,
+      articlePath: paperPublished
+        ? findArticle(slug, p.slug)
+        : null,
+      pdfUrl: paperPublished
+        ? publicFileUrl(`pdfs/${slug}/${p.slug}.pdf`)
+        : null,
+      cover: paperPublished && coverPath
+        ? publicFileUrl(coverPath)
+        : null,
+      coverAlt: p.coverAlt || `Research paper cover: ${p.title || p.slug}`,
     }
   })
 
@@ -183,22 +214,31 @@ export function getIssues(): Issue[] {
     .readdirSync(ISSUES_DIR)
     .filter((f) => f.endsWith('.json'))
     .map((f) => loadIssue(path.join(ISSUES_DIR, f)))
-    .sort((a, b) => a.number.localeCompare(b.number, undefined, { numeric: true }))
+    .sort((a, b) =>
+      a.number.localeCompare(b.number, undefined, { numeric: true })
+    )
 }
 
 export function getIssue(slug: string): Issue | undefined {
   return getIssues().find((i) => i.slug === slug)
 }
 
-export function getPaper(issueSlug: string, paperSlug: string): { issue: Issue; paper: Paper } | undefined {
+export function getPaper(
+  issueSlug: string,
+  paperSlug: string
+): { issue: Issue; paper: Paper } | undefined {
   const issue = getIssue(issueSlug)
   const paper = issue?.papers.find((p) => p.slug === paperSlug)
   return issue && paper ? { issue, paper } : undefined
 }
 
-export function getPapersByFounder(founderSlug: string): { issue: Issue; paper: Paper }[] {
+export function getPapersByFounder(
+  founderSlug: string
+): { issue: Issue; paper: Paper }[] {
   return getIssues().flatMap((issue) =>
-    issue.papers.filter((p) => p.founder === founderSlug).map((paper) => ({ issue, paper })),
+    issue.papers
+      .filter((p) => p.founder === founderSlug)
+      .map((paper) => ({ issue, paper }))
   )
 }
 

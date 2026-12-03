@@ -1,0 +1,40 @@
+
+{
+  "number": "001",
+  "title": "a world in the making",
+  "status": "published",
+  "date": "2026-12-03",
+  "cover": "",
+  "coverAlt": "",
+  "description": "An exploration of how technology can help build a more inclusive, accessible and equitable world.",
+  "papers": [
+    {
+      "slug": "paper-01",
+      "title": "Making everyone count.",
+      "founder": "dheepthi",
+      "status": "published",
+      "abstract": "Exploring how data science, representation and responsible data collection can create more opportunities for women in technology."
+    },
+    {
+      "slug": "paper-02",
+      "title": "A safer world behind the screen.",
+      "founder": "sanjana",
+      "status": "published",
+      "abstract": "Exploring cybersecurity, digital privacy and online safety to understand how we can build a safer digital world for everyone."
+    },
+    {
+      "slug": "paper-03",
+      "title": "Designed for everyone.",
+      "founder": "iniya",
+      "status": "published",
+      "abstract": "Exploring human-computer interaction, accessibility and inclusive design to make technology accessible to more people."
+    },
+    {
+      "slug": "paper-04",
+      "title": "The future has room for her.",
+      "founder": "vidhula",
+      "status": "published",
+      "abstract": "Exploring artificial intelligence, algorithmic fairness and representation to understand how we can make AI more inclusive."
+    }
+  ]
+}
