@@ -57,9 +57,6 @@ export function PaperCard({ paper, founder }: { paper: Paper; founder?: Founder 
             <p className="mt-1 text-sm">by {founder.name}</p>
           ) : null}
 
-          <p className="mt-1 text-sm text-teal">
-            {founder?.sector || 'sector to be announced'}
-          </p>
 
           {paper.abstract ? (
             <p className="mt-3 text-sm leading-relaxed">
