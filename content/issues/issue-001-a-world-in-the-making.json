@@ -4,8 +4,8 @@
   "title": "a world in the making",
   "status": "published",
   "date": "2026-12-03",
-  "cover": "",
-  "coverAlt": "",
+  "cover": "/covers/magazine-001-cover.png",
+"coverAlt": "Fieldnotes from the girls - Issue 001",
   "description": "An exploration of how technology can help build a more inclusive, accessible and equitable world.",
   "papers": [
     {
